@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construtor HTML - Minha Matéria Favorita</title>
+
+    <style>
+        :root {
+            --bg-dark: #13131f;
+            --panel-bg: #1e1e2f;
+            --card-bg: #27273d;
+            --accent: #a5b4fc;
+            --accent-hover: #818cf8;
+            --neon-cyan: #38bdf8;
+            --success: #00ff7f;
+            --warning: #ffd166;
+            --danger: #ff5c77;
+            --text-main: #f0f0f0;
+            --text-muted: #b0b0c8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto 20px auto;
+            background: var(--panel-bg);
+            padding: 22px 28px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+            border: 1px solid rgba(165, 180, 252, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title h1 {
+            margin: 0 0 6px 0;
+            color: var(--accent);
+            font-size: 1.6rem;
+        }
+
+        .header-title p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .materia-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(165, 180, 252, 0.3);
+        }
+
+        .materia-selector select {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--accent);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* Checklist de requisitos */
+        .checklist-bar {
+            max-width: 1200px;
+            margin: 0 auto 20px auto;
+            background: var(--panel-bg);
+            padding: 14px 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .checklist-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .check-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .check-badge.done {
+            background: rgba(0, 255, 127, 0.12);
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        /* Grid Principal */
+        .workspace {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(165, 180, 252, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel h2 {
+            margin: 0 0 12px 0;
+            font-size: 1.15rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Paleta de Blocos HTML */
+        .palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .tag-block {
+            background: var(--card-bg);
+            border: 1px dashed var(--accent);
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: grab;
+            text-align: left;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .tag-block:hover {
+            background: rgba(165, 180, 252, 0.15);
+            transform: translateY(-2px);
+            border-style: solid;
+        }
+
+        .tag-block:active {
+            cursor: grabbing;
+        }
+
+        .tag-block code {
+            display: inline-block;
+            color: var(--neon-cyan);
+            background: var(--bg-dark);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .tag-block span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        /* Área de Montagem (Dropzone) */
+        .dropzone {
+            min-height: 360px;
+            background: var(--bg-dark);
+            border: 2px dashed rgba(165, 180, 252, 0.35);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.25s ease;
+        }
+
+        .dropzone.drag-over {
+            border-color: var(--neon-cyan);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .empty-hint {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 80px 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Cartão de item adicionado */
+        .added-item {
+            background: var(--card-bg);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            animation: popIn 0.25s ease-out;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .item-header code {
+            color: var(--neon-cyan);
+            background: var(--bg-dark);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .item-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-mini {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-mini:hover {
+            border-color: var(--accent);
+        }
+
+        .btn-mini.delete:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .added-item input,
+        .added-item textarea,
+        .added-item select {
+            width: 100%;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid rgba(165, 180, 252, 0.3);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .added-item textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* Painel Direito: Abas de Preview e Código */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #13131f;
+            border-color: var(--accent);
+        }
+
+        /* Simulador de Navegador */
+        .browser-mockup {
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            min-height: 430px;
+            border: 1px solid #334155;
+        }
+
+        .browser-bar {
+            background: #e2e8f0;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .browser-url {
+            background: #ffffff;
+            color: #64748b;
+            font-size: 0.8rem;
+            padding: 3px 12px;
+            border-radius: 12px;
+            flex: 1;
+            margin-left: 6px;
+        }
+
+        .preview-content {
+            padding: 24px;
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.6;
+        }
+
+        .preview-content h1 {
+            color: #0f172a;
+            font-family: Arial, sans-serif;
+            margin-top: 0;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 6px;
+        }
+
+        .preview-content h2 {
+            color: #334155;
+            font-family: Arial, sans-serif;
+            margin-top: 12px;
+        }
+
+        .preview-content p {
+            color: #334155;
+            font-size: 1rem;
+        }
+
+        .preview-content img {
+            max-width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: block;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .preview-content a {
+            display: inline-block;
+            margin: 8px 0;
+            color: #4f46e5;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* Caixa de Código HTML */
+        .code-view {
+            display: none;
+            background: #0d0d16;
+            color: #a5b4fc;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            min-height: 430px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 1px solid rgba(165, 180, 252, 0.25);
+        }
+
+        /* Botões Inferiores */
+        .actions-footer {
+            max-width: 1200px;
+            margin: 20px auto 0 auto;
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            padding: 12px 24px;
+            background-color: var(--accent);
+            color: #13131f;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            margin: 5px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 12px 20px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.25s;
+            margin: 5px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        #feedbackAtividade {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-container">
+        <div class="header-title">
+            <h1>Laboratório HTML • Minha Matéria Favorita</h1>
+            <p>Arraste ou clique nos blocos abaixo para montar a sua página e veja o resultado ao vivo!</p>
+        </div>
+
+        <div class="materia-selector">
+            <label for="materiaSelect"><strong>Matéria:</strong></label>
+            <select id="materiaSelect" onchange="renderizarTudo()">
+                <option value="Ciências / Biologia">Ciências / Biologia</option>
+                <option value="História">História</option>
+                <option value="Geografia">Geografia</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Artes">Artes</option>
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Educação Física">Educação Física</option>
+                <option value="Robótica / Programação">Robótica / Programação</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Barra de Requisitos da Atividade -->
+    <div class="checklist-bar">
+        <span><strong>Requisitos da Atividade:</strong></span>
+        <div class="checklist-items">
+            <span class="check-badge" id="req-titulo">⬜ 1. Título e Subtítulo</span>
+            <span class="check-badge" id="req-imagem">⬜ 2. Imagens</span>
+            <span class="check-badge" id="req-paragrafo">⬜ 3. Parágrafos</span>
+            <span class="check-badge" id="req-link">⬜ 4. Links</span>
+        </div>
+    </div>
+
+    <div class="workspace">
+
+        <!-- COLUNA ESQUERDA: Ferramentas e Montagem -->
+        <div class="panel">
+            <h2>1. Escolha as Tags HTML (Arraste ou Clique)</h2>
+
+            <div class="palette">
+                <div class="tag-block" draggable="true" ondragstart="iniciarArraste(event, 'h1')" onclick="adicionarBloco('h1')">
+                    <code>&lt;h1&gt;</code>
+                    <span>Título Principal</span>
+                </div>
+
+                <div class="tag-block" draggable="true" ondragstart="iniciarArraste(event, 'h2')" onclick="adicionarBloco('h2')">
+                    <code>&lt;h2&gt;</code>
+                    <span>Subtítulo</span>
+                </div>
+
+                <div class="tag-block" draggable="true" ondragstart="iniciarArraste(event, 'img')" onclick="adicionarBloco('img')">
+                    <code>&lt;img&gt;</code>
+                    <span>Imagem</span>
+                </div>
+
+                <div class="tag-block" draggable="true" ondragstart="iniciarArraste(event, 'p')" onclick="adicionarBloco('p')">
+                    <code>&lt;p&gt;</code>
+                    <span>Parágrafo de Texto</span>
+                </div>
+
+                <div class="tag-block" draggable="true" ondragstart="iniciarArraste(event, 'a')" onclick="adicionarBloco('a')">
+                    <code>&lt;a&gt;</code>
+                    <span>Link de Pesquisa</span>
+                </div>
+            </div>
+
+            <h2>2. Estrutura da Sua Página (Solte aqui)</h2>
+
+            <div class="dropzone" id="dropzone" ondragover="permitirSoltar(event)" ondragleave="sairSoltar(event)" ondrop="soltarBloco(event)">
+                <div class="empty-hint" id="emptyHint">
+                    Arraste os blocos acima para cá ou clique neles para começar a construir sua página!
+                </div>
+                <div id="listaBlocos"></div>
+            </div>
+        </div>
+
+        <!-- COLUNA DIREITA: Preview ao Vivo e Código HTML -->
+        <div class="panel">
+            <div class="tabs">
+                <button type="button" class="tab-btn active" id="tabPreview" onclick="alternarAba('preview')">
+                    👁️ Visualizar Página
+                </button>
+                <button type="button" class="tab-btn" id="tabCodigo" onclick="alternarAba('codigo')">
+                    💻 Ver Código HTML
+                </button>
+            </div>
+
+            <!-- Visualização como site -->
+            <div class="browser-mockup" id="viewPreview">
+                <div class="browser-bar">
+                    <span class="dot" style="background:#ff5f56;"></span>
+                    <span class="dot" style="background:#ffbd2e;"></span>
+                    <span class="dot" style="background:#27c93f;"></span>
+                    <div class="browser-url" id="browserUrl">minha-materia-favorita.html</div>
+                </div>
+                <div class="preview-content" id="previewContent">
+                    <p style="color:#94a3b8; font-style:italic;">Sua página aparecerá aqui em tempo real conforme você adicionar os elementos...</p>
+                </div>
+            </div>
+
+            <!-- Código HTML Gerado -->
+            <pre class="code-view" id="viewCodigo"></pre>
+        </div>
+
+    </div>
+
+    <!-- Rodapé de Validação e Exportação -->
+    <div class="actions-footer">
+        <button type="button" class="btn-primary" onclick="validarAtividade()">✅ Concluir e Validar Atividade</button>
+        <button type="button" class="btn-secondary" onclick="copiarCodigoHTML()">📋 Copiar Código HTML</button>
+        <button type="button" class="btn-secondary" onclick="limparTudo()">🗑️ Recomeçar</button>
+
+        <div id="feedbackAtividade"></div>
+    </div>
+
+    <script>
+        let blocos = [];
+        let contadorId = 1;
+
+        // Banco de imagens ilustrativas seguras para facilitar o teste da aluna
+        const imagensSugeridas = {
+            "Ciências": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&q=80",
+            "História": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=700&q=80",
+            "Geografia": "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=700&q=80",
+            "Matemática": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700&q=80",
+            "Artes": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&q=80",
+            "Robótica": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80"
+        };
+
+        function iniciarArraste(event, tipo) {
+            event.dataTransfer.setData("text/plain", tipo);
+        }
+
+        function permitirSoltar(event) {
+            event.preventDefault();
+            document.getElementById("dropzone").classList.add("drag-over");
+        }
+
+        function sairSoltar(event) {
+            document.getElementById("dropzone").classList.remove("drag-over");
+        }
+
+        function soltarBloco(event) {
+            event.preventDefault();
+            document.getElementById("dropzone").classList.remove("drag-over");
+            const tipo = event.dataTransfer.getData("text/plain");
+            if (tipo) {
+                adicionarBloco(tipo);
+            }
+        }
+
+        function adicionarBloco(tipo) {
+            const materia = document.getElementById("materiaSelect").value;
+            const id = contadorId++;
+
+            let novoBloco = { id, tipo };
+
+            if (tipo === "h1") {
+                novoBloco.texto = `Por que eu gosto de ${materia}`;
+            } else if (tipo === "h2") {
+                novoBloco.texto = `Descobrindo curiosidades incríveis sobre ${materia}`;
+            } else if (tipo === "p") {
+                novoBloco.texto = `Eu gosto muito de estudar ${materia} na escola porque aprendemos como o mundo funciona na prática e podemos explorar novas ideias.`;
+            } else if (tipo === "img") {
+                novoBloco.url = imagensSugeridas["Ciências"];
+                novoBloco.alt = `Imagem ilustrativa sobre ${materia}`;
+            } else if (tipo === "a") {
+                novoBloco.texto = `Clique aqui para pesquisar mais sobre ${materia}`;
+                novoBloco.href = `https://pt.wikipedia.org/wiki/${encodeURIComponent(materia.split(" ")[0])}`;
+            }
+
+            blocos.push(novoBloco);
+            renderizarTudo();
+        }
+
+        function atualizarCampo(id, campo, valor) {
+            const item = blocos.find(b => b.id === id);
+            if (item) {
+                item[campo] = valor;
+                atualizarPreviewECodigo();
+                atualizarChecklist();
+            }
+        }
+
+        function removerBloco(id) {
+            blocos = blocos.filter(b => b.id !== id);
+            renderizarTudo();
+        }
+
+        function moverBloco(index, direcao) {
+            const novoIndex = index + direcao;
+            if (novoIndex < 0 || novoIndex >= blocos.length) return;
+            const temp = blocos[index];
+            blocos[index] = blocos[novoIndex];
+            blocos[novoIndex] = temp;
+            renderizarTudo();
+        }
+
+        function renderizarTudo() {
+            const lista = document.getElementById("listaBlocos");
+            const emptyHint = document.getElementById("emptyHint");
+
+            emptyHint.style.display = blocos.length === 0 ? "block" : "none";
+            lista.innerHTML = "";
+
+            blocos.forEach((bloco, index) => {
+                const div = document.createElement("div");
+                div.className = "added-item";
+
+                let tituloTag = "";
+                let camposHtml = "";
+
+                if (bloco.tipo === "h1") {
+                    tituloTag = "&lt;h1&gt; Título Principal";
+                    camposHtml = `<input type="text" value="${escaparAspas(bloco.texto)}" oninput="atualizarCampo(${bloco.id}, 'texto', this.value)" placeholder="Digite o título principal...">`;
+                } else if (bloco.tipo === "h2") {
+                    tituloTag = "&lt;h2&gt; Subtítulo";
+                    camposHtml = `<input type="text" value="${escaparAspas(bloco.texto)}" oninput="atualizarCampo(${bloco.id}, 'texto', this.value)" placeholder="Digite o subtítulo...">`;
+                } else if (bloco.tipo === "p") {
+                    tituloTag = "&lt;p&gt; Parágrafo";
+                    camposHtml = `<textarea oninput="atualizarCampo(${bloco.id}, 'texto', this.value)" placeholder="Escreva informações sobre a matéria...">${escaparHtml(bloco.texto)}</textarea>`;
+                } else if (bloco.tipo === "img") {
+                    tituloTag = "&lt;img&gt; Imagem";
+                    camposHtml = `
+                        <select onchange="atualizarCampo(${bloco.id}, 'url', this.value); renderizarTudo();">
+                            <option value="">-- Escolha uma imagem pronta ou cole um link abaixo --</option>
+                            <option value="${imagensSugeridas['Ciências']}" ${bloco.url === imagensSugeridas['Ciências'] ? 'selected' : ''}>Tema: Ciências / Laboratório</option>
+                            <option value="${imagensSugeridas['História']}" ${bloco.url === imagensSugeridas['História'] ? 'selected' : ''}>Tema: História / Livros Antigos</option>
+                            <option value="${imagensSugeridas['Geografia']}" ${bloco.url === imagensSugeridas['Geografia'] ? 'selected' : ''}>Tema: Geografia / Mapa</option>
+                            <option value="${imagensSugeridas['Matemática']}" ${bloco.url === imagensSugeridas['Matemática'] ? 'selected' : ''}>Tema: Matemática / Cálculos</option>
+                            <option value="${imagensSugeridas['Artes']}" ${bloco.url === imagensSugeridas['Artes'] ? 'selected' : ''}>Tema: Artes / Pintura</option>
+                            <option value="${imagensSugeridas['Robótica']}" ${bloco.url === imagensSugeridas['Robótica'] ? 'selected' : ''}>Tema: Robótica / Tecnologia</option>
+                        </select>
+                        <input type="text" value="${escaparAspas(bloco.url)}" oninput="atualizarCampo(${bloco.id}, 'url', this.value)" placeholder="Cole o endereço (URL) da imagem...">
+                        <input type="text" value="${escaparAspas(bloco.alt)}" oninput="atualizarCampo(${bloco.id}, 'alt', this.value)" placeholder="Descrição da imagem (atributo alt)...">
+                    `;
+                } else if (bloco.tipo === "a") {
+                    tituloTag = "&lt;a&gt; Link de Pesquisa";
+                    camposHtml = `
+                        <input type="text" value="${escaparAspas(bloco.texto)}" oninput="atualizarCampo(${bloco.id}, 'texto', this.value)" placeholder="Texto do link (Ex: Saiba mais aqui)">
+                        <input type="text" value="${escaparAspas(bloco.href)}" oninput="atualizarCampo(${bloco.id}, 'href', this.value)" placeholder="Endereço do site (https://...)">
+                    `;
+                }
+
+                div.innerHTML = `
+                    <div class="item-header">
+                        <code>${tituloTag}</code>
+                        <div class="item-controls">
+                            <button type="button" class="btn-mini" title="Subir" onclick="moverBloco(${index}, -1)">↑</button>
+                            <button type="button" class="btn-mini" title="Descer" onclick="moverBloco(${index}, 1)">↓</button>
+                            <button type="button" class="btn-mini delete" title="Remover" onclick="removerBloco(${bloco.id})">✕</button>
+                        </div>
+                    </div>
+                    ${camposHtml}
+                `;
+
+                lista.appendChild(div);
+            });
+
+            atualizarPreviewECodigo();
+            atualizarChecklist();
+        }
+
+        function atualizarPreviewECodigo() {
+            const preview = document.getElementById("previewContent");
+            const codeView = document.getElementById("viewCodigo");
+            const materia = document.getElementById("materiaSelect").value;
+
+            if (blocos.length === 0) {
+                preview.innerHTML = `<p style="color:#94a3b8; font-style:italic;">Sua página aparecerá aqui em tempo real conforme você adicionar os elementos...</p>`;
+                codeView.textContent = gerarDocumentoHTMLCompleto("");
+                return;
+            }
+
+            let htmlInterno = "";
+            let htmlIndentado = "";
+
+            blocos.forEach(b => {
+                if (b.tipo === "h1") {
+                    htmlInterno += `<h1>${escaparHtml(b.texto)}</h1>\n`;
+                    htmlIndentado += `    <h1>${escaparHtml(b.texto)}</h1>\n`;
+                } else if (b.tipo === "h2") {
+                    htmlInterno += `<h2>${escaparHtml(b.texto)}</h2>\n`;
+                    htmlIndentado += `    <h2>${escaparHtml(b.texto)}</h2>\n`;
+                } else if (b.tipo === "p") {
+                    htmlInterno += `<p>${escaparHtml(b.texto)}</p>\n`;
+                    htmlIndentado += `    <p>${escaparHtml(b.texto)}</p>\n`;
+                } else if (b.tipo === "img") {
+                    htmlInterno += `<img src="${escaparAspas(b.url)}" alt="${escaparAspas(b.alt)}">\n`;
+                    htmlIndentado += `    <img src="${escaparAspas(b.url)}" alt="${escaparAspas(b.alt)}">\n`;
+                } else if (b.tipo === "a") {
+                    htmlInterno += `<p><a href="${escaparAspas(b.href)}" target="_blank">${escaparHtml(b.texto)}</a></p>\n`;
+                    htmlIndentado += `    <a href="${escaparAspas(b.href)}" target="_blank">${escaparHtml(b.texto)}</a>\n`;
+                }
+            });
+
+            preview.innerHTML = htmlInterno;
+            codeView.textContent = gerarDocumentoHTMLCompleto(htmlIndentado, materia);
+        }
+
+        function gerarDocumentoHTMLCompleto(corpo, materia = "Minha Matéria Favorita") {
+            return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>${materia}</title>
+</head>
+<body>
+${corpo}</body>
+</html>`;
+        }
+
+        function atualizarChecklist() {
+            const temH1 = blocos.some(b => b.tipo === "h1" && b.texto.trim() !== "");
+            const temH2 = blocos.some(b => b.tipo === "h2" && b.texto.trim() !== "");
+            const temImg = blocos.some(b => b.tipo === "img" && b.url.trim() !== "");
+            const temP = blocos.some(b => b.tipo === "p" && b.texto.trim() !== "");
+            const temA = blocos.some(b => b.tipo === "a" && b.texto.trim() !== "" && b.href.trim() !== "");
+
+            marcarBadge("req-titulo", temH1 && temH2, "1. Título e Subtítulo");
+            marcarBadge("req-imagem", temImg, "2. Imagens");
+            marcarBadge("req-paragrafo", temP, "3. Parágrafos");
+            marcarBadge("req-link", temA, "4. Links");
+
+            return { temH1, temH2, temImg, temP, temA };
+        }
+
+        function marcarBadge(id, concluido, texto) {
+            const el = document.getElementById(id);
+            if (concluido) {
+                el.classList.add("done");
+                el.textContent = "✅ " + texto;
+            } else {
+                el.classList.remove("done");
+                el.textContent = "⬜ " + texto;
+            }
+        }
+
+        function alternarAba(aba) {
+            const viewPreview = document.getElementById("viewPreview");
+            const viewCodigo = document.getElementById("viewCodigo");
+            const tabPreview = document.getElementById("tabPreview");
+            const tabCodigo = document.getElementById("tabCodigo");
+
+            if (aba === "preview") {
+                viewPreview.style.display = "block";
+                viewCodigo.style.display = "none";
+                tabPreview.classList.add("active");
+                tabCodigo.classList.remove("active");
+            } else {
+                viewPreview.style.display = "none";
+                viewCodigo.style.display = "block";
+                tabPreview.classList.remove("active");
+                tabCodigo.classList.add("active");
+            }
+        }
+
+        function validarAtividade() {
+            const status = atualizarChecklist();
+            const feedback = document.getElementById("feedbackAtividade");
+            let faltando = [];
+
+            if (!status.temH1) faltando.push("um Título Principal (<h1>)");
+            if (!status.temH2) faltando.push("um Subtítulo (<h2>)");
+            if (!status.temImg) faltando.push("pelo menos uma Imagem (<img>)");
+            if (!status.temP) faltando.push("pelo menos um Parágrafo (<p>)");
+            if (!status.temA) faltando.push("pelo menos um Link (<a>)");
+
+            if (faltando.length === 0) {
+                feedback.style.color = "#00ff7f";
+                feedback.innerHTML = "🎉 Parabéns! Sua página HTML cumpriu todos os 4 requisitos da atividade com sucesso!";
+            } else {
+                feedback.style.color = "#ffd166";
+                feedback.innerHTML = `⚠️ Quase lá! Ainda falta adicionar na sua página: ${faltando.join(", ")}.`;
+            }
+        }
+
+        function copiarCodigoHTML() {
+            const codigo = document.getElementById("viewCodigo").textContent;
+            navigator.clipboard.writeText(codigo).then(() => {
+                const feedback = document.getElementById("feedbackAtividade");
+                feedback.style.color = "#38bdf8";
+                feedback.textContent = "📋 Código HTML copiado para a área de transferência! Você já pode colar no seu editor.";
+            });
+        }
+
+        function limparTudo() {
+            blocos = [];
+            document.getElementById("feedbackAtividade").textContent = "";
+            renderizarTudo();
+        }
+
+        function escaparHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function escaparAspas(str) {
+            return String(str || "").replace(/"/g, "&quot;");
+        }
+
+        // Inicializa o código vazio
+        atualizarPreviewECodigo();
+    </script>
+
+</body>
+
+</html>
